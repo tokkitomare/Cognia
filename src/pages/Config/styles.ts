@@ -1,0 +1,1 @@
+export const panelsMainDiv = "h-full bg-gradient-dark rounded-2xl px-6 py-3 text-[#ffe1be] w-full flex flex-col overflow-auto";

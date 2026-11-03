@@ -39,8 +39,12 @@ function MainLink({ to, label, icon: Icon, active, onClick }: MainLinkProps) {
     return (
         <li>
             <NavLink to={to} onClick={onClick} className={itemClass(active)}>
-                <Icon strokeWidth={1.5} />
-                <span className="flex-1 text-left">{label}</span>
+                <Icon strokeWidth={1.5} className="wxga-plus:size-8 2xl:size-11 qhd:size-14 uhd:size-22" />
+                <span 
+                    className="flex-1"
+                >
+                    {label}
+                </span>
             </NavLink>
         </li>
     );
@@ -61,13 +65,17 @@ function GroupsMenu({ open, active, onToggle, onClose }: GroupsMenuProps) {
                 onClick={onToggle}
                 aria-expanded={open}
                 aria-controls="groups-submenu"
-                className={`${itemClass(active)} cursor-pointer`}
+                className={`${itemClass(active)} cursor-pointer wxga-plus:text-2xl 2xl:text-3xl qhd:text-5xl uhd:text-7xl`}
             >
-                <Users strokeWidth={1.5} />
+                <Users strokeWidth={1.5} className="wxga-plus:size-8 2xl:size-11 qhd:size-14 uhd:size-22" />
                 <span className="flex-1 text-left">Grupos</span>
                 <ChevronDown
                     size={16}
-                    className={`transition-transform ${open ? "rotate-180" : "rotate-0"}`}
+                    className=
+                    {
+                        `wxga-plus:size-6 2xl:size-8 qhd:size-10 uhd:size-14 
+                        transition-transform ${open ? "rotate-180" : "rotate-0"}`
+                    }
                 />
             </button>
 
@@ -77,9 +85,9 @@ function GroupsMenu({ open, active, onToggle, onClose }: GroupsMenuProps) {
                     open ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"
                 }`}
             >
-                <ul className="overflow-hidden flex flex-col gap-1 pl-6">
+                <ul className="overflow-hidden flex flex-col gap-1 qhd:gap-2 uhd:gap-3 pl-6 qhd:pl-12 uhd:pl-18">
                     {GROUPS_LINKS.map(({ label, to }) => (
-                        <li key={to} className="first:mt-2">
+                        <li key={to} className="first:mt-2 qhd:first:mt-4 uhd:first:mt-6">
                             <NavLink
                                 to={to}
                                 onClick={onClose}
@@ -114,7 +122,7 @@ export default function SideMenu({
 
     return (
         <nav aria-label="Menu lateral">
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-2 qhd:gap-4 uhd:gap-6">
                 {mainLinks.map((link) => (
                     <MainLink key={link.to} {...link} onClick={onClose} />
                 ))}
@@ -140,7 +148,7 @@ export default function SideMenu({
                         onClick={() => void logOutHandler(onClose, user)}
                         className={`${itemClass(false)} cursor-pointer`}
                     >
-                        <AuthIcon strokeWidth={1.5} />
+                        <AuthIcon strokeWidth={1.5} className="wxga-plus:size-8 2xl:size-11 qhd:size-14 uhd:size-22" />
                         <span className="flex-1 text-left">{user ? "Sair" : "Entrar"}</span>
                     </button>
                 </li>

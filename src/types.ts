@@ -1,33 +1,60 @@
+// +----------------------------- POSTS -----------------------------+
+
 export interface Topic {
     id: string;
     title: string;
     description: string;
-    postId: string | null,
+    postId: string | null;
 }
 
 export interface Post {
-    id: string,
-    ownerId: string,
-    title: string,
-    date: Date,
-    topics: Topic[],
-    likes: number,
-    views: number,
-    comments: string[],
-    groupId: string | null,
+    id: string;
+    ownerId: string;
+    title: string;
+    date: Date;
+    topics: Topic[];
+    likes: number;
+    views: number;
+    comments: string[];
+    groupId: string | null;
 }
 
+// +----------------------------- GROUPS -----------------------------+
+
 export interface Group {
-    id: string,
-    ownerId: string,
-    name: string,
-    description: string,
-    photo: string,
-    members: string[],
-    mural: string[],
-    rules: string[],
-    statistics: string[],
-    posts: string[],
+    id: string;
+    ownerId: string;
+    name: string;
+    description: string;
+    photo: string;
+    members: string[];
+    mural: string[];
+    rules: string[];
+    statistics: string[];
+    posts: string[];
+}
+
+// +----------------------------- USER -----------------------------+
+
+export interface UserConfig {
+    account: {
+        publicProfile: boolean,
+        publicEmail: boolean,
+        publicTabSection: boolean,
+    },
+    notifications: {
+        enabledNotifications: boolean,
+        receiveAllNotifications: boolean,
+        groupsPostsNotifications: boolean,
+        commentsNotifications: boolean,
+        likesNotifications: boolean,
+    },
+    gui: {
+        // theme: string,
+        optimizedMode: boolean,
+        animations: boolean,
+        glow: boolean,
+    }
 }
 
 export interface User {
@@ -39,6 +66,7 @@ export interface User {
     groups: string[];
     posts: string[];
     savedPosts: string[];
+    configuration: UserConfig;
 }
 
 export interface GoogleSession {

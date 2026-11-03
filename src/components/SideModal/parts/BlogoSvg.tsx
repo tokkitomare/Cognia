@@ -5,7 +5,7 @@ export default function ({groupsOpen}: {groupsOpen: boolean}) {
                 className={`absolute bottom-0 left-0 w-full flex justify-center
                 transition-transform duration-150 ease-in-out 
                 ${groupsOpen ?
-                    "scale-50 translate-y-16 h-sm:scale-100 h-sm:translate-y-0" : 
+                    "scale-50 translate-y-16 h-md:scale-100 h-md:translate-y-0" : 
                     "scale-100 translate-y-0"
                 }`}
             >

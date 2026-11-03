@@ -34,6 +34,13 @@
     --shadow-glow-3: 0 0 12px rgba(255, 255, 255, 0.20);
     --shadow-glow-4: 0 0 18px rgba(255, 255, 255, 0.20);
     --shadow-glow-5: 0 0 26px rgba(255, 255, 255, 0.20);
+
+    --breakpoint-hd: 80rem;       /* 1280px */
+    --breakpoint-wxga: 85.375rem; /* 1366px */
+    --breakpoint-wxga-plus: 90rem; /* 1440px */
+    --breakpoint-fhd: 120rem;     /* 1920px */
+    --breakpoint-qhd: 160rem;     /* 2560px */
+    --breakpoint-uhd: 240rem;     /* 3840px */
 }
 
 * {
@@ -59,3 +66,20 @@ body {
 @custom-variant h-lg (@media (height >= 64rem));
 @custom-variant h-xl (@media (height >= 80rem));
 @custom-variant h-2xl (@media (height >= 96rem));
+
+.scrollbar-transparent::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollbar-transparent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-transparent::-webkit-scrollbar-thumb {
+    background: var(--background-image-gradient-light);
+    border-radius: 9999px;
+}
+
+.scrollbar-transparent {
+    scrollbar-color: #ffe1be transparent;
+}

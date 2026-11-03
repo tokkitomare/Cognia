@@ -40,10 +40,10 @@ export default function SideModal({ isOpen, onClose }: SideModalProps) {
                 aria-modal="true"
                 aria-labelledby="side-menu-title"
                 aria-hidden={!isOpen}
-                className={`fixed top-0 left-0 z-50 h-dvh w-full sm:w-80
+                className={`fixed top-0 left-0 z-50 h-dvh w-2/3 hd:w-1/4
                 flex flex-col gap-6 p-6
                 bg-gradient-dark shadow-glow-3 text-white
-                sm:rounded-r-3xl
+                rounded-r-3xl qhd:rounded-r-[3rem]
                 transition duration-200 ease-out motion-reduce:transition-none
                 ${isOpen ? "translate-x-0" : "-translate-x-full invisible pointer-events-none"}`}
             >
@@ -56,8 +56,7 @@ export default function SideModal({ isOpen, onClose }: SideModalProps) {
                     groupsOpen={groupsOpen}
                     user={user}
                 />
-
-
+                
                 <BlogoSvg groupsOpen={groupsOpen} />
             </aside>
         </>
