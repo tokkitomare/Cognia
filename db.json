@@ -1,0 +1,20 @@
+{
+    "user": {
+        "email": "jvfs16@discente.ifpe.edu.br",
+        "password": "vitoreomelhor",
+        "displayName": "jvfs16",
+        "uid": "617a25ae-c75c-41ad-ad9b-f06118c8aa55",
+        "icon": null,
+        "groups": [],
+        "posts": [],
+        "bookmarks": [],
+        "likedPosts": [],
+        "comments": [],
+        "accountConfigs": {
+            "publicProfile": true
+        }
+    },
+    "groups": {},
+    "posts": {},
+    "comments": {}
+}

@@ -1,18 +1,51 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { View } from "react-native";
+import "../global.css";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { Stack, useSegments } from "expo-router";
+// import { AuthProvider } from "@/contexts/AuthContext";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
-SplashScreen.preventAutoHideAsync();
+import NavBar from "@/components/NavBar";
+import BottomNavBar from "@/components/BottomNavBar";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function RootContent() {
+  const segments = useSegments();
+  const insets = useSafeAreaInsets();
+
+  const hiddenRoutes = ["search"];
+
+  const hideNavBar = segments.some(segment =>
+    hiddenRoutes.includes(segment)
+  );
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <View className="flex-1 bg-gradient-dark">
+      {!hideNavBar && <NavBar />}
+
+      <View className="flex-1">
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: "transparent",
+            },
+          }}
+        />
+      </View>
+
+      <View style={{ paddingBottom: insets.bottom }}>
+        <BottomNavBar />
+      </View>
+    </View>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      {/* <AuthProvider> */}
+        <RootContent />
+      {/* </AuthProvider> */}
+    </SafeAreaProvider>
   );
 }

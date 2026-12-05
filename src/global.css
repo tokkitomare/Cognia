@@ -1,9 +1,80 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import url('https://fonts.googleapis.com/css2?family=Huninn&family=Open+Sans&display=swap');
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+ 
+@import "nativewind/theme";
+
+@theme {
+    /* FONTS */
+    --font-helvetica: "Helvetica", "Arial", sans-serif;
+    --font-huninn: "Huninn", "Helvetica", "Arial", sans-serif;
+    --font-opensans: "OpenSans", "Helvetica", "Arial", sans-serif;
+
+    /* COLORS */
+    --color-primary: #ffffff;
+
+    --color-dark-background: #222222;
+    --color-dark-surface: #333333;
+    --color-dark-elevated: #444444;
+
+    --color-light-background: #ffffff;
+    --color-light-surface: #fff1e2;
+    --color-light-elevated: #ffe1be;
+
+    --color-dark: #222222;
+    --color-light: #ffe1be;
+
+    /* GRADIENTS */
+    --background-image-gradient-dark: linear-gradient(
+        to bottom right,
+        #222222,
+        #333333,
+        #444444
+    );
+
+    --background-image-gradient-light: linear-gradient(
+        to bottom right,
+        #ffe1be,
+        #fff1e2,
+        #ffffff
+    );
+
+    /* SHADOWS */
+    --shadow-glow-1: 0 0 3px rgba(255, 255, 255, 0.20);
+    --shadow-glow-2: 0 0 6px rgba(255, 255, 255, 0.20);
+    --shadow-glow-3: 0 0 12px rgba(255, 255, 255, 0.20);
+    --shadow-glow-4: 0 0 18px rgba(255, 255, 255, 0.20);
+    --shadow-glow-5: 0 0 26px rgba(255, 255, 255, 0.20);
+
+    /* BREAKPOINTS */
+    --breakpoint-hd: 80rem;
+    --breakpoint-wxga: 85.375rem;
+    --breakpoint-wxga-plus: 90rem;
+    --breakpoint-fhd: 120rem;
+    --breakpoint-qhd: 160rem;
+    --breakpoint-uhd: 240rem;
+}
+
+/* ========================================
+   CUSTOM VARIANTS
+======================================== */
+
+@custom-variant h-sm (@media (height >= 40rem));
+@custom-variant h-md (@media (height >= 48rem));
+@custom-variant h-lg (@media (height >= 64rem));
+@custom-variant h-xl (@media (height >= 80rem));
+@custom-variant h-2xl (@media (height >= 96rem));
+
+/* ========================================
+   CUSTOM UTILITIES
+======================================== */
+
+.main-class {
+    @apply w-full h-full px-2 py-2 sm:px-5 flex font-opensans;
+}
+
+.dark-background {
+    @apply border border-light;
 }
