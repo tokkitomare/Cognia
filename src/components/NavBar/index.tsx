@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 import Logo from "./parts/Logo";
 import SearchBar from "./parts/SearchBar";
-import Login from "./parts/Login";
+import Notifications from "./parts/Notifications";
 // import { useAuth } from "@/contexts/AuthContext";
 
 export default function NavBar() {
@@ -16,8 +16,8 @@ export default function NavBar() {
       <Logo />
 
       <View className="flex flex-row items-center">
+        <Notifications />
         <SearchBar />
-        { false && <Login /> }
       </View>
     </View>
   );

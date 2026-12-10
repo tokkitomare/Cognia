@@ -1,64 +1,53 @@
-// import { api } from "../lib/api";
-// import type { User, GoogleSession, UserConfig } from "../types";
+import { api } from "../lib/api";
+import type { User } from "../types";
+import * as Crypto from "expo-crypto";
 
-// export async function saveGoogleUser(
-//     session: GoogleSession
-// ): Promise<User> {
-//     const { data: users } = await api.get<User[]>("/users", {
-//         params: {
-//             firebaseUid: session.uid,
-//         },
-//     });
+interface UserProfile {
+    email: string;
+    password: string;
+    display_name: string;
+}
 
-//     const profile = {
-//         displayName: session.displayName ?? "Usuário",
-//         email: session.email ?? "",
-//         photoUrl: session.photoUrl ?? "",
-//     };
+export async function saveUser(
+    profile: UserProfile
+): Promise<User> {
+    const { data: users } = await api.get<User[]>("/users", {
+        params: {
+            email: profile.email,
+        },
+    });
 
-//     if (users.length > 0) {
+    if (users.length > 0) {
+        const existingUser = users[0];
 
-//         console.log(users.length);
+        const { data } = await api.patch<User>(
+            `/users/${existingUser.id}`,
+            {
+                ...profile,
+                updated_at: new Date(),
+            }
+        );
 
-//         const existingUser = users[0];
+        return data;
+    }
 
-//         const { data } = await api.patch<User>(
-//             `/users/${existingUser.id}`,
-//             profile
-//         );
+    const now = new Date();
 
-//         return data;
-//     }
+    const newUser: User = {
+        id: Crypto.randomUUID(),
+        ...profile,
+        groups: [],
+        posts: [],
+        bookmarks: [],
+        likes: [],
+        created_at: now,
+        updated_at: now,
+    };
 
-//     const configuration: UserConfig = {
-//         account: {
-//             publicProfile: true,
-//             publicEmail: true,
-//             publicTabSection: false
-//         },
-//         notifications: {
-//             enabledNotifications: true,
-//             receiveAllNotifications: false,
-//             groupsPostsNotifications: true,
-//             commentsNotifications: true,
-//             likesNotifications: false
-//         }
-//     }
+    const { data } = await api.post<User>(
+        "/users",
+        newUser
+    );
 
-//     const newUser: User = {
-//         id: crypto.randomUUID(),
-//         firebaseUid: session.uid,
-//         ...profile,
-//         groups: [],
-//         posts: [],
-//         savedPosts: [],
-//         configuration,
-//     };
-
-//     const { data } = await api.post<User>(
-//         "/users",
-//         newUser
-//     );
-
-//     return data;
-// }
+    return data;
+}

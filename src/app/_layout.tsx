@@ -2,11 +2,11 @@ import { View } from "react-native";
 import "../global.css";
 
 import { Stack, useSegments } from "expo-router";
-// import { AuthProvider } from "@/contexts/AuthContext";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import NavBar from "@/components/NavBar";
 import BottomNavBar from "@/components/BottomNavBar";
+import { AuthProvider } from "@/contexts/AuthContext";
 
 function RootContent() {
   const segments = useSegments();
@@ -43,9 +43,9 @@ function RootContent() {
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      {/* <AuthProvider> */}
+      <AuthProvider>
         <RootContent />
-      {/* </AuthProvider> */}
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }
