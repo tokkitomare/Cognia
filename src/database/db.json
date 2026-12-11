@@ -14,5 +14,48 @@
     }
   ],
   "groups": [],
-  "posts": []
+  "posts": [
+    {
+      "id": "e8d58163-b289-4cce-9377-7799e0814c21",
+      "title": "Yyfff",
+      "topics": [
+        {
+          "id": "382ddee8-8db7-4a3f-8c4e-b4532c0cdbea",
+          "title": "Ggdbj",
+          "description": "Gedmjij",
+          "post_id": "e8d58163-b289-4cce-9377-7799e0814c21",
+          "created_at": "2026-12-10T23:37:19.441Z",
+          "updated_at": "2026-12-10T23:37:19.441Z"
+        }
+      ],
+      "likes": 0,
+      "views": 0,
+      "comments": [],
+      "group_id": null,
+      "created_at": "2026-12-10T23:37:22.002Z",
+      "updated_at": "2026-12-10T23:37:22.002Z",
+      "deleted_at": "2026-12-10T23:37:22.002Z"
+    },
+    {
+      "id": "3c879454-30d6-4ad6-abec-0d4aa24c8c67",
+      "title": "Iwianajabaua",
+      "topics": [
+        {
+          "id": "72e3105e-c8a4-4ac6-96ca-1d9a1e644299",
+          "title": "Oqpansoa",
+          "description": "Akkakasoa",
+          "post_id": "3c879454-30d6-4ad6-abec-0d4aa24c8c67",
+          "created_at": "2026-12-10T23:52:53.741Z",
+          "updated_at": "2026-12-10T23:52:53.741Z"
+        }
+      ],
+      "likes": 0,
+      "views": 0,
+      "comments": [],
+      "group_id": null,
+      "created_at": "2026-12-10T23:52:56.057Z",
+      "updated_at": "2026-12-10T23:52:56.057Z",
+      "deleted_at": "2026-12-10T23:52:56.057Z"
+    }
+  ]
 }

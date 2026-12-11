@@ -30,7 +30,7 @@ export default function BottomNavBar() {
     const pathname = usePathname();
 
     return (
-        <View className="flex-row items-center justify-around border-t border-light-elevated bg-gradient-dark py-3">
+        <View className="flex-row items-center justify-around border-t border-light-elevated bg-gradient-dark">
             {navigationItems.map((item) => {
                 const active = pathname === item.path;
                 const Icon = item.icon;
@@ -39,7 +39,7 @@ export default function BottomNavBar() {
                     <Pressable
                         key={item.path}
                         onPress={() => router.push(item.path as any)}
-                        className="items-center gap-1"
+                        className="items-center gap-1 flex-1 py-3"
                     >
                         <Icon
                             size={23}

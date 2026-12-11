@@ -28,7 +28,10 @@ export default function CreatePost() {
 
     return (
         <View className="main-class justify-center items-center">
-            <View className="w-full max-w-4xl min-h-4/5 flex flex-col gap-6 bg-gradient-light text-black p-5 sm:p-8 rounded-tl-3xl rounded-br-3xl">
+            <View className="w-full max-w-4xl min-h-4/5 
+                flex flex-col gap-6 bg-dark dark-background 
+                p-5 sm:p-8 rounded-tl-3xl rounded-br-3xl"
+            >
                 <PostTitleField onChange={setPostTitle} value={postTitle} />
 
                 <TopicsSection

@@ -42,11 +42,11 @@ export default function PublishBar({
             <Pressable
                 onPress={onPublish}
                 disabled={!canSubmit}
-                className={`font-huninn text-lg px-10 py-3 items-center justify-center ${
+                className={`active:bg-light/5 border border-light rounded-4xl font-huninn text-lg px-10 py-3 items-center justify-center ${
                     !canSubmit ? "opacity-40" : ""
                 }`}
             >
-                <Text className="font-huninn text-lg">
+                <Text className="text-light font-huninn text-lg">
                     {isPosting ? "Publicando..." : "Postar"}
                 </Text>
             </Pressable>

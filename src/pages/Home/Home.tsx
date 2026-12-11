@@ -42,12 +42,12 @@ export default function Home() {
 
                 <Pressable
                     onPress={() => router.push("/post")}
-                    className="bg-gradient-light shadow-glow-3 rounded-full h-12 w-12 flex items-center justify-center active:opacity-70"
+                    className="bg-dark dark-background rounded-full h-12 w-12 flex items-center justify-center active:opacity-70"
                 >
                     <Pencil
-                        strokeWidth={1.5}
+                        strokeWidth={2}
                         size={24}
-                        color="#000"
+                        color="#ffe1be"
                     />
                 </Pressable>
             </View>

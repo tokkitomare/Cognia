@@ -14,11 +14,11 @@ export default function PostTitleField({
     return (
         <View className="flex flex-col gap-2">
             <View className="flex-row items-baseline justify-between">
-                <Text className="text-sm font-medium opacity-70">
+                <Text className=" text-light text-sm font-medium opacity-70">
                     Título do post
                 </Text>
 
-                <Text className="text-sm font-medium opacity-70">
+                <Text className="text-light text-sm font-medium opacity-70">
                     {value.length}/{MAX_TITLE_LENGTH}
                 </Text>
             </View>
@@ -27,10 +27,10 @@ export default function PostTitleField({
                 value={value}
                 onChangeText={onChange}
                 placeholder="Dê um título ao seu post"
-                placeholderTextColor="rgba(0, 0, 0, 0.4)"
+                placeholderTextColor="rgba(255, 225, 190, 0.49)"
                 maxLength={MAX_TITLE_LENGTH}
                 autoCorrect={false}
-                className="w-full bg-black/5 rounded-tl-2xl rounded-br-2xl border-b-2 border-black px-5 py-4 font-huninn text-2xl sm:text-3xl leading-tight"
+                className="text-light w-full rounded-tl-2xl rounded-br-2xl border-b-2 border-light px-5 py-4 font-huninn text-2xl sm:text-3xl leading-tight"
             />
         </View>
     );

@@ -17,26 +17,28 @@ export default function TopicsSection({
     onAdd,
     onManage,
 }: TopicsSectionProps) {
-    const buttonClass = ` px-8 py-3`;
 
     return (
-        <View className="flex-1 flex-col items-center justify-center gap-5 text-center p-6 sm:p-10 rounded-3xl bg-black/45 border border-white/45 shadow-glow-5">
+        <View className="flex-1 flex-col items-center 
+            justify-center gap-5 text-center p-6 sm:p-10 rounded-3xl 
+            bg-dark/45 border border-light"
+        >
             <View className="flex-col gap-1 items-center">
-                <Text className="font-huninn text-2xl text-white">
+                <Text className="font-huninn text-2xl text-light">
                     Tópicos
                 </Text>
 
-                <Text className="text-sm text-white/75">
+                <Text className="text-sm text-light/75">
                     {formatTopicCount(topicCount)}
                 </Text>
             </View>
 
-            <View className="flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <View className="flex-col items-center sm:flex-row gap-3 w-full sm:w-auto">
                 <Pressable
                     onPress={onAdd}
-                    className={`${buttonClass} items-center justify-center`}
+                    className={"active:bg-light/5 border border-light rounded-4xl w-1/2 py-3 items-center justify-center"}
                 >
-                    <Text className="text-white">
+                    <Text className="text-light">
                         Adicionar tópico
                     </Text>
                 </Pressable>
@@ -44,11 +46,11 @@ export default function TopicsSection({
                 <Pressable
                     onPress={onManage}
                     disabled={topicCount === 0}
-                    className={`${buttonClass} items-center justify-center ${
+                    className={`active:bg-light/5 border border-light rounded-4xl w-1/2 py-3 items-center justify-center ${
                         topicCount === 0 ? "opacity-40" : ""
                     }`}
                 >
-                    <Text className="text-white">
+                    <Text className="text-light">
                         Gerenciar tópicos
                     </Text>
                 </Pressable>
